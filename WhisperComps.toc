@@ -1,0 +1,10 @@
+## Interface: 11200
+## Title: WhisperComps
+## Notes: Adds a panel that lets you whisper companions by role/class on the Nyctermoon server.
+## Author: Duney
+## Version: 1.1
+## SavedVariables: SAVED_MESSAGES, DROPDOWN_MESSAGES
+
+WhisperComps.lua
+WhisperComps.xml
+Bindings.xml

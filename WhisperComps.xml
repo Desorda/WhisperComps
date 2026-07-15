@@ -1,0 +1,1022 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ../FrameXML/UI.xsd">
+
+    <Frame name="WhisperCompsFrame" parent="UIParent" movable="true" frameStrata="LOW" enableMouse="true">
+        <Size>
+            <AbsDimension x="215" y="295" />
+        </Size>
+        <Anchors>
+            <Anchor point="CENTER" />
+        </Anchors>
+
+
+        <Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\DialogFrame\UI-DialogBox-Border" tile="true">
+            <BackgroundInsets>
+                <AbsInset left="12" right="12" top="12" bottom="12" />
+            </BackgroundInsets>
+            <TileSize>
+                <AbsValue val="32" />
+            </TileSize>
+            <EdgeSize>
+                <AbsValue val="40" />
+            </EdgeSize>
+            <Color r="0" g="0" b="0" a="1" />
+        </Backdrop>
+        <Scripts>
+            <OnLoad>
+                WhisperCompsFrame_OnLoad(this);
+                
+            </OnLoad>
+            <OnDragStart>
+                this:StartMoving();
+            </OnDragStart>
+            <OnDragStop>
+                this:StopMovingOrSizing();
+            </OnDragStop>
+        </Scripts>
+        <Frames>
+
+
+            <EditBox name="WhisperCommandsEditBox" letters="255" frameStrata="LOW">
+                <Size>
+                    <AbsDimension x="205" y="32" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP">
+                        <Offset>
+                            <AbsDimension x="0" y="-5" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <TextInsets>
+                    <AbsInset left="10"/>
+                </TextInsets>
+                <Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\DialogFrame\UI-DialogBox-Border" tile="true">
+                    <BackgroundInsets>
+                        <AbsInset left="4" right="4" top="4" bottom="4" />
+                    </BackgroundInsets>
+                    <EdgeSize>
+                        <AbsValue val="20" />
+                    </EdgeSize>
+                    <Color r="0" g="0" b="0" a="0" />
+                </Backdrop>
+                <Insets>
+                    <AbsInset left="15" right="5" top="2" bottom="2" />
+                </Insets>
+                <Scripts>
+                    <OnLoad>
+                        WhisperCommandsEditBox:SetAutoFocus(false);
+                    </OnLoad>
+                    <OnEnter>
+                        GameTooltip:SetOwner(this, "ANCHOR_BOTTOMLEFT");
+                    </OnEnter>
+                    <OnLeave>
+                        GameTooltip:Hide();
+                    </OnLeave>
+                    <OnEnterPressed>
+                        local command = WhisperCommandsEditBox:GetText();
+                        WhisperCommandsEditBox:ClearFocus()
+                    </OnEnterPressed>
+                    <OnEscapePressed>
+                        WhisperCommandsEditBox:ClearFocus()
+                    </OnEscapePressed>
+                </Scripts>
+                <FontString inherits="ChatFontNormal" />
+            </EditBox>
+
+            <!-- Whisper buttons -->
+            <Button name="AllButton" inherits="UIPanelButtonTemplate" text="All">
+                <Size>
+                    <AbsDimension x="125" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="WhisperCommandsEditBox" relativePoint="BOTTOM" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        AllButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="TargetButton" inherits="UIPanelButtonTemplate" text="Target">
+                <Size>
+                    <AbsDimension x="125" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="AllButton" relativePoint="BOTTOM" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        TargetButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <!-- Role buttons -->
+            <Button name="Tank" inherits="UIPanelButtonTemplate" text="Tank">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativeTo="AllButton" relativePoint="BOTTOMLEFT">
+                        <Offset>
+                            <AbsDimension x="0" y="-32" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        TankButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Heal" inherits="UIPanelButtonTemplate" text="Heal">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOPRIGHT" relativeTo="AllButton" relativePoint="BOTTOMRIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="-32" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        HealButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="RDPS" inherits="UIPanelButtonTemplate" text="RDPS">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Heal" relativePoint="BOTTOM" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        RdpsButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="MDPS" inherits="UIPanelButtonTemplate" text="MDPS">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Tank" relativePoint="BOTTOM" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        MdpsButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <!--Class buttons -->
+            <Button name="Hunter" inherits="UIPanelButtonTemplate" text="Hunter">
+                <Size x="60" y="22">
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="AllButton">
+                        <Offset>
+                            <AbsDimension x="0" y="-110" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        HunterButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Druid" inherits="UIPanelButtonTemplate" text="Druid">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="RIGHT" relativeTo="Hunter" relativePoint="LEFT"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        DruidButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Mage" inherits="UIPanelButtonTemplate" text="Mage">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Hunter" relativePoint="RIGHT"  />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        MageButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Paladin" inherits="UIPanelButtonTemplate" text="Paladin">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Druid" relativePoint="BOTTOM" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        PaladinButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Priest" inherits="UIPanelButtonTemplate" text="Priest">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Paladin" relativePoint="RIGHT"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        PriestButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+
+            <Button name="Rogue" inherits="UIPanelButtonTemplate" text="Rogue">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Priest" relativePoint="RIGHT" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        RogueButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+
+            <Button name="Shaman" inherits="UIPanelButtonTemplate" text="Shaman">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Paladin" relativePoint="BOTTOM"  />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        ShamanButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+
+            <Button name="Warlock" inherits="UIPanelButtonTemplate" text="Warlock">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Shaman" relativePoint="RIGHT" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        WarlockButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Warrior" inherits="UIPanelButtonTemplate" text="Warrior">
+                <Size>
+                    <AbsDimension x="60" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Warlock" relativePoint="RIGHT" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        WarriorButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<!--Race buttons -->
+            <Button name="Human" inherits="UIPanelButtonTemplate" text="Human">
+                <Size x="45" y="22">
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="AllButton">
+                        <Offset>
+                            <AbsDimension x="-28" y="-185" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+                        HumanButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<Button name="Dwarf" inherits="UIPanelButtonTemplate" text="Dwarf">
+                <Size>
+                    <AbsDimension x="45" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Human" relativePoint="RIGHT"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+						DwarfButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<Button name="Gnome" inherits="UIPanelButtonTemplate" text="Gnome">
+                <Size>
+                    <AbsDimension x="45" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Dwarf" relativePoint="RIGHT"  />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+						GnomeButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<Button name="Nightelf" inherits="UIPanelButtonTemplate" text="Nightelf">
+                <Size>
+                    <AbsDimension x="45" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Gnome" relativePoint="RIGHT"  />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+						NightelfButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<Button name="Orc" inherits="UIPanelButtonTemplate" text="Orc">
+                <Size x="45" y="22">
+                </Size>
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Human" relativePoint="BOTTOM" />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+						OrcButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<Button name="Troll" inherits="UIPanelButtonTemplate" text="Troll">
+                <Size>
+                    <AbsDimension x="45" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Orc" relativePoint="RIGHT"/>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+						TrollButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<Button name="Tauren" inherits="UIPanelButtonTemplate" text="Tauren">
+                <Size>
+                    <AbsDimension x="45" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Troll" relativePoint="RIGHT"  />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+						TaurenButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+			
+			<Button name="Undead" inherits="UIPanelButtonTemplate" text="Undead">
+                <Size>
+                    <AbsDimension x="45" y="22" />
+                </Size>
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Tauren" relativePoint="RIGHT"  />
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:ClearFocus(); 
+						UndeadButtonClick();
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="SaveButton" inherits="UIPanelButtonTemplate" text="B+" frameStrata="LOW">
+				<Size x="42" y="21" />
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="95" y="-35" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						SaveMessage();
+                        WhisperCommandsEditBox:ClearFocus();
+					</OnClick>
+				</Scripts>
+			</Button>
+
+            <Button name="SaveDropdownButton" inherits="UIPanelButtonTemplate" text="DD+" frameStrata="LOW">
+				<Size x="42" y="21" />
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="95" y="-60" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						SaveDropdownMessage();
+                        WhisperCommandsEditBox:ClearFocus();
+					</OnClick>
+				</Scripts>
+			</Button>
+
+            <Button name="DeleteDropdownButton" inherits="UIPanelButtonTemplate" text="DD-" frameStrata="LOW">
+				<Size x="42" y="21" />
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="95" y="-85" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						DeleteDropdownMessage();
+                        WhisperCommandsEditBox:ClearFocus();
+					</OnClick>
+				</Scripts>
+			</Button>            
+
+            <Button name="CloseButton" inherits="UIPanelButtonTemplate" text="Close" >
+				<Size x="75" y="25" />
+				<Anchors>
+					<Anchor point="BOTTOM">
+						<Offset>
+							<AbsDimension x="-45" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						CloseWhisperFrame();
+					</OnClick>
+				</Scripts>
+			</Button>
+
+            <Button name="ToggleButton" inherits="UIPanelButtonTemplate" text="Messages">
+				<Size x="75" y="25" />
+				<Anchors>
+					<Anchor point="BOTTOM">
+						<Offset>
+							<AbsDimension x="45" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						ToggleSavedMessagesFrame()
+					</OnClick>
+				</Scripts>
+			</Button>
+
+            <Button name="DropdownButton" inherits="UIPanelButtonTemplate" text="Dropdown">
+				<Size x="75" y="25" />
+				<Anchors>
+					<Anchor point="BOTTOM">
+						<Offset>
+							<AbsDimension x="0" y="-25" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						ToggleDropdown()
+					</OnClick>
+				</Scripts>
+			</Button>            
+
+        </Frames>
+
+    </Frame>
+
+    <Frame name="SavedMessagesFrame"  parent="UIParent" movable="true" enableMouse="true">
+        <Size x="300" y="295" />
+
+        <Anchors>
+            <Anchor point="CENTER" >
+                <Offset>
+                    <AbsDimension x="250" y="-35" />
+                </Offset>
+            </Anchor>
+        </Anchors>
+
+        <Scripts>
+            <OnLoad>SavedMessagesFrame_OnLoad(this);</OnLoad>
+            <OnDragStart>this:StartMoving();</OnDragStart>
+            <OnDragStop>this:StopMovingOrSizing();</OnDragStop>
+        </Scripts>
+
+        <Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\DialogFrame\UI-DialogBox-Border" tile="true">
+            <BackgroundInsets>
+                <AbsInset left="12" right="12" top="12" bottom="12" />
+            </BackgroundInsets>
+            <TileSize>
+                <AbsValue val="32" />
+            </TileSize>
+            <EdgeSize>
+                <AbsValue val="40" />
+            </EdgeSize>
+            <Color r="0" g="0" b="0" a="1" />
+        </Backdrop>
+
+        <Frames>
+
+            <Button name="CloseMessagesButton" inherits="UIPanelButtonTemplate" text="Close" frameStrata="MEDIUM">
+				<Size x="75" y="25" />
+				<Anchors>
+					<Anchor point="BOTTOM">
+						<Offset>
+							<AbsDimension x="0" y="0" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						CloseMessagesFrame();
+					</OnClick>
+				</Scripts>
+			</Button>
+
+            <Button name="Message1Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="SavedMessagesFrame">
+                        <Offset>
+                            <AbsDimension x="-18" y="-20" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message1Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message1Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message1Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(1);
+                    </OnClick>
+                </Scripts>
+            </Button>
+        
+            <Button name="Message2Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message1Button" relativePoint="TOP">
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message2Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+        
+            <Button name="Message2Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message2Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(2);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+
+            <Button name="Message3Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message2Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message3Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message3Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message3Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(3);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message4Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message3Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message4Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message4Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message4Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(4);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message5Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message4Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message5Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message5Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message5Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(5);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message6Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message5Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message6Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message6Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message6Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(6);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message7Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message6Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message7Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message7Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message7Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(7);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message8Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message7Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message8Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>        
+        
+            <Button name="Message8Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message8Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(8);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message9Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message8Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message9Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message9Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message9Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(9);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message10Button" inherits="UIPanelButtonTemplate" enableMouse="true">
+                <Size x="240" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="TOP" relativeTo="Message9Button" >
+                        <Offset>
+                            <AbsDimension x="0" y="-25" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        WhisperCommandsEditBox:SetText(Message10Button:GetText());
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+            <Button name="Message10Delete" inherits="UIPanelButtonTemplate" enableMouse="true" text="-">
+                <Size x="30" y="20" />
+                <TextInsets left="20" right="10" top="0" bottom="0" /> 
+                <Anchors>
+                    <Anchor point="LEFT" relativeTo="Message10Button" relativePoint="RIGHT">
+                        <Offset>
+                            <AbsDimension x="0" y="0" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        DeleteMessage(10);
+                    </OnClick>
+                </Scripts>
+            </Button>
+
+        </Frames>
+    </Frame>
+
+    <Frame name="WhisperCompsFrame">
+        <Frames>
+            <Button name="WhisperCompsMinimapButton" parent="Minimap" enableMouse="true" hidden="false" movable="true" toplevel="true">
+                <Size>
+                    <AbsDimension x="33" y="33" />
+                </Size>
+                <Anchors>
+                    <Anchor point="BOTTOMLEFT" relativeTo="Minimap">
+                        <Offset>
+                            <AbsDimension x="-25" y="-30" />
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Layers>
+                    <Layer level="BACKGROUND">
+                        <Texture name="WhisperCompsMinimapButtonIcon" file="Interface\Icons\Trade_Engineering.blp">
+                            <Size>
+                                <AbsDimension x="18" y="18" />
+                            </Size>
+                            <Anchors>
+                                <Anchor point="TOPLEFT">
+                                    <Offset>
+                                        <AbsDimension x="7" y="-6" />
+                                    </Offset>
+                                </Anchor>
+                            </Anchors>
+                        </Texture>
+                    </Layer>
+                    <Layer level="OVERLAY">
+                        <Texture name="WhisperCompsMinimapButtonBorder" file="Interface\Minimap\MiniMap-TrackingBorder.tga">
+                            <Size>
+                                <AbsDimension x="52" y="52" />
+                            </Size>
+                            <Anchors>
+                                <Anchor point="TOPLEFT" />
+                            </Anchors>
+                        </Texture>
+                    </Layer>
+                </Layers>
+                <Scripts>
+                    <OnLoad>
+                        ShowSavedMessages()
+                        this:RegisterForDrag("LeftButton");
+                    </OnLoad>
+                    <OnClick>
+                        if (WhisperCompsFrame:IsVisible()) then
+                            WhisperCompsFrame:Hide();
+                        else
+                            WhisperCompsFrame:Show();
+                        end
+                    </OnClick>
+                    <OnEnter>
+                        GameTooltip:SetOwner(this, "ANCHOR_BOTTOMLEFT");
+                        GameTooltip:SetText("Toggle Whisper Frame");
+                        
+                    </OnEnter>
+                    <OnLeave>
+                        GameTooltip:Hide();
+                    </OnLeave>
+                    <OnDragStart>
+                        this:StartMoving();
+                        this.isMoving = true;
+                    </OnDragStart>
+                    <OnDragStop>
+                        this:StopMovingOrSizing();
+                        this.isMoving = false;
+                    </OnDragStop>
+                </Scripts>
+                <HighlightTexture alphaMode="ADD" file="Interface\Minimap\UI-Minimap-ZoomButton-Highlight" />
+            </Button>
+        </Frames>
+    </Frame>
+
+
+</Ui>

@@ -1,0 +1,89 @@
+<Bindings>
+	<Binding name="Send to All" header="WC">
+        AllButtonClick();
+	</Binding>
+    <Binding name="Send to Target" >
+        TargetButtonClick();
+	</Binding>
+    <Binding name="Send to Tanks" >
+        TankButtonClick();
+	</Binding>
+    <Binding name="Send to Healers" >
+        HealButtonClick();
+	</Binding>
+    <Binding name="Send to MDPS" >
+        MdpsButtonClick();
+	</Binding>
+    <Binding name="Send to RDPS" >
+        RdpsButtonClick();
+	</Binding>
+
+    <Binding name="Send to Druids" >
+        DruidButtonClick();
+	</Binding>
+    <Binding name="Send to Hunters" >
+        HunterButtonClick();
+	</Binding>
+    <Binding name="Send to Mages" >
+        MageButtonClick();
+	</Binding>
+    <Binding name="Send to Paladins" >
+        PaladinButtonClick();
+	</Binding>
+    <Binding name="Send to Priests" >
+        PriestButtonClick();
+	</Binding>
+    <Binding name="Send to Rogues" >
+        RogueButtonClick();
+	</Binding>
+    <Binding name="Send to Shamans" >
+        ShamanButtonClick();
+	</Binding>
+    <Binding name="Send to Warlocks" >
+        WarlockButtonClick();
+	</Binding>
+    <Binding name="Send to Warriors" >
+        WarriorButtonClick();
+	</Binding>
+
+	<Binding name="Select message 1" >
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message1Button:GetText());
+	</Binding>
+    <Binding name="Select message 2">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message2Button:GetText());
+	</Binding>
+    <Binding name="Select message 3">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message3Button:GetText());
+	</Binding>
+    <Binding name="Select message 4">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message4Button:GetText());
+	</Binding>
+    <Binding name="Select message 5">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message5Button:GetText());
+	</Binding>
+    <Binding name="Select message 6">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message6Button:GetText());
+	</Binding>
+    <Binding name="Select message 7">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message7Button:GetText());
+	</Binding>
+    <Binding name="Select message 8">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message8Button:GetText());
+	</Binding>
+    <Binding name="Select message 9">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message9Button:GetText());
+	</Binding>
+    <Binding name="Select message 10">
+        ShowSavedMessages()
+        WhisperCommandsEditBox:SetText(Message10Button:GetText());
+	</Binding>
+</Bindings>
